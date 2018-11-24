@@ -15,3 +15,13 @@ The concept of an entity is central to this game engine, but it does not refer t
 Notice that there is nothing special about each component. Components are just pieces of data associated with an entity. In fact, a component can be a purely logical thing with no data associated with it, in which case implementing the component only means that the corresponding bit is set in the bitfield.
 
 Each entity list can only store one type of entity, which means that every entity in the list implements exactly the same components. This way, the lists within each `EntityList` will either be empty, or be the size of the number of entities in the list. This means that to index an entity (i.e. a collection of components), one needs only to know the list and the index into the list.
+
+There are some complications with storing the index into the list. Entities may be deleted or moved within the list, the index of any entity has the potential to become out of date. This is solved by storing `EntityHandles` instead of entity indices, and having an extra layer of indirection for looking up an entity. Each `EntityHandle` looks like this:
+
+    struct EntityHandle
+    {
+        uint32_t version;
+        size_t idx;
+    };
+
+The `idx` member stores the index of the index into an array of `EntityTableEntry`s.
