@@ -2,5 +2,14 @@ The concept of an entity is central to this game engine, but it does not refer t
 
     struct EntityList
     {
+        size_t size;
 
+        uint32_t supported_components;   // bitfield indicating which components this list contains
+
+        std::vector<Physics> physics_list;
+        std::vector<MeshId> mesh_list;
+        std::vector<PlayerControl> player_control_list;
+        // ...
     };
+
+Notice that there is nothing special about each component. Components are just pieces of data associated with an entity. 
