@@ -24,4 +24,13 @@ There are some complications with storing the index into the list. Entities may 
         size_t idx;
     };
 
-The `idx` member stores the index of the index into an array of `EntityTableEntry`s.
+The `idx` member stores the index of the index into an array of `EntityTableEntry`:
+
+    struct EntityHandle
+    {
+        uint32_t version;
+        size_t list_idx;
+        size_t entity_idx;
+    };
+
+Now, when an entity is moved or deleted, this table entry can be updated so that any new references to the entity will be able to find it. When looking up an entity with an `EntityHandle`, the `version` field must be checked to match that of the handle. If it does not match, the referenced entity has been deleted and the handle is no longer valid.
