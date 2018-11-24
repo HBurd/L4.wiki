@@ -33,4 +33,4 @@ The `idx` member stores the index of the index into an array of `EntityTableEntr
         size_t entity_idx;
     };
 
-Now, when an entity is moved or deleted, this table entry can be updated so that any new references to the entity will be able to find it. When looking up an entity with an `EntityHandle`, the `version` field must be checked to match that of the handle. If it does not match, the referenced entity has been deleted and the handle is no longer valid.
+Looking up the corresponding entry in this table will give the location of the list and entity. Now, when an entity is moved or deleted, this table entry can be updated so that any new references to the entity will be able to find it, or know it was deleted. When looking up an entity with an `EntityHandle`, the `version` field must be checked to match that of the handle. If it does not match, the referenced entity has been deleted and the handle is no longer valid.
